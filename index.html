@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NullRøute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@200;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="stage">
+
+    <header class="header">
+      <div class="logo">
+        <svg class="logo_icon">
+            <image href="public\images\logo.svg"></image>
+        </svg>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav_link">Home</a>
+        <span class="dot"></span>
+        <a href="#" class="nav_link">GitHub</a>
+        <span class="dot"></span>
+        <a href="#" class="nav_link" id="helpLink">Help</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+
+      <section class="terminal">
+        <div class="terminal_header">Terminal</div>
+        <div class="terminal_output" id="output"></div>
+        <form class="terminal_input_form" id="inputForm" autocomplete="off">
+          <input type="text" id="cmdInput" class="terminal_input" placeholder="Waiting for input..." autocomplete="off" spellcheck="false" autofocus>
+          <button type="submit" class="send_button" aria-label="Send">
+            <svg class="send_button_bg">
+              <image href="public\images\send_button.svg"></image>
+            </svg>
+            <svg class="send_button_arrow">
+              <image href="public\images\send_button_arrow.svg"></image>
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <section class="graph_panel">
+        <svg id="networkSvg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <pattern id="dots" x="0" y="0" width="26" height="26" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="1" fill="rgba(255, 247, 232, 0.09)"/>
+            </pattern>
+          </defs>
+          <g id="viewport">
+            <rect id="bg_rect" x="-5000" y="-5000" width="10000" height="10000" fill="url(#dots)"/>
+            <g id="links_layer"></g>
+            <g id="nodes_layer"></g>
+          </g>
+        </svg>
+
+        <div class="zoom_controls">
+          <button class="zoom_button" id="zoomIn" aria-label="Zoom in">
+            <svg class="zoom_button_icon">
+              <image href="public\images\zoom_in.svg"></image>
+            </svg>
+          </button>
+          <button class="zoom_button zoom_reset" id="zoomReset" aria-label="Reset zoom">
+            <span class="tooltip">Reset zoom</span>
+            <svg class="zoom_button_reset_icon">
+              <image href="public\images\zoom_reset.svg"></image>
+            </svg>
+          </button>
+          <button class="zoom_button" id="zoomOut" aria-label="Zoom out">
+            <svg class="zoom_button_icon">
+              <image href="public\images\zoom_out.svg"></image>
+            </svg>
+          </button>
+        </div>
+
+        <div class="bottom_overlay">
+          <div class="selected_panel" id="selectedPanel">
+            <div class="selected_title_row">
+              <span class="status_dot_small" id="selectedDot"></span>
+              <span id="selectedTitle">Selected: —</span>
+            </div>
+            <div class="selected_fields" id="selectedFields">
+              <div class="field_line"><span class="field_label">IP:</span> <span class="field_value" id="fieldIp"></span></div>
+              <div class="field_line"><span class="field_label">Mask:</span> <span class="field_value" id="fieldMask"></span></div>
+              <div class="field_line"><span class="field_label">Gateway:</span> <span class="field_value" id="fieldGateway"></span></div>
+            </div>
+          </div>
+          <div class="problem_panel" id="problemPanel">
+            <div class="problem_title_row">
+              <span class="problem_label">Problem:</span> <span id="problemText"></span>
+            </div>
+            <div class="level_row">
+              <span id="levelText">Level: 1/8</span>
+              <button class="next_button" id="nextBtn" disabled aria-label="Next level">
+                <svg class="next_button_enabled">
+                  <image href="public\images\next_level_button_on.svg"></image>
+                </svg>
+                <svg class="next_button_disabled">
+                  <image href="public\images\next_level_button_off.svg"></image>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <script>
+      function fitStage() {
+        const stage = document.querySelector('.stage');
+        const scale = Math.min(
+          window.innerWidth  / 1920,
+          window.innerHeight / 1080
+        );
+        stage.style.zoom = scale;
+      }
+      window.addEventListener('resize', fitStage);
+      fitStage();
+    </script>
+    <script src="script.js"></script>
+  </div>
+</body>
+</html>
